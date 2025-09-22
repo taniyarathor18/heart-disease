@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heart Disease Prediction</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 450px;
+      width: 100%;
+    }
+    h2 {
+      text-align: center;
+      color: #e63946;
+    }
+    form label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+    form input, form select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #e63946;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #c92a3d;
+    }
+    .result {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Heart Disease Prediction</h2>
+    <form action="/predict" method="POST">
+      <label for="age">Age:</label>
+      <input type="number" id="age" name="age" required>
+
+      <label for="sex">Sex:</label>
+      <select id="sex" name="sex" required>
+        <option value="1">Male</option>
+        <option value="0">Female</option>
+      </select>
+
+      <label for="cp">Chest Pain Type (cp):</label>
+      <input type="number" id="cp" name="cp" required>
+
+      <label for="trestbps">Resting Blood Pressure:</label>
+      <input type="number" id="trestbps" name="trestbps" required>
+
+      <label for="chol">Cholesterol:</label>
+      <input type="number" id="chol" name="chol" required>
+
+      <label for="thalach">Max Heart Rate:</label>
+      <input type="number" id="thalach" name="thalach" required>
+
+      <label for="oldpeak">ST Depression (oldpeak):</label>
+      <input type="number" step="0.1" id="oldpeak" name="oldpeak" required>
+
+      <button type="submit">Predict</button>
+    </form>
+
+    <div class="result">
+      <!-- Your prediction result will be displayed here -->
+      {% if prediction %}
+        <p>Prediction: {{ prediction }}</p>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
